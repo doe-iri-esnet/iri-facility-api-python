@@ -60,13 +60,13 @@ class StreamReservationRequest(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    project_id: str = Field(..., min_length=1, description="Project to charge. The adapter verifies the caller is authorized for it.", example="p1")
-    capability_id: str | None = Field(default=None, description="Capability to charge. Required only when the Resource lists more than one Capability.", example="ejfat-lb")
-    name: str = Field(..., min_length=1, max_length=64, description="Human-readable label. Not unique.", example="detector-run-42")
+    project_id: str = Field(..., min_length=1, description="Project to charge. The adapter verifies the caller is authorized for it.", examples=["p1"])
+    capability_id: str | None = Field(default=None, description="Capability to charge. Required only when the Resource lists more than one Capability.", examples=["ejfat-lb"])
+    name: str = Field(..., min_length=1, max_length=64, description="Human-readable label. Not unique.", examples=["detector-run-42"])
     until: StrictDateTime | None = Field(default=None, description="Requested end time. Defaults to now plus the Resource's default_reservation_duration.")
-    sender_addresses: list[SenderAddress] = Field(default_factory=list, description="Initial sender allow-list: IPv4 or IPv6 literals.", example=["198.51.100.10"])
+    sender_addresses: list[SenderAddress] = Field(default_factory=list, description="Initial sender allow-list: IPv4 or IPv6 literals.", examples=[["198.51.100.10"]])
     ip_family: IpFamily | None = Field(default=None, description="One of the Resource's ip_families.")
-    slot_strategy: str | None = Field(default=None, description="One of the Resource's slot_strategies. Default is technology-defined.", example="dynamic")
+    slot_strategy: str | None = Field(default=None, description="One of the Resource's slot_strategies. Default is technology-defined.", examples=["dynamic"])
 
 
 class StreamReservationPatch(BaseModel):
@@ -91,8 +91,8 @@ class StreamReservationPatch(BaseModel):
 class Charge(BaseModel):
     """Amount charged so far in one allocation unit."""
 
-    unit: AllocationUnitValue = Field(..., description="DOE IRI allocation-unit URN.", example=AllocationUnit.instance_hours)
-    amount: float = Field(..., ge=0, description="Amount charged in that unit.", example=2.533333)
+    unit: AllocationUnitValue = Field(..., description="DOE IRI allocation-unit URN.", examples=[AllocationUnit.instance_hours])
+    amount: float = Field(..., ge=0, description="Amount charged in that unit.", examples=[2.533333])
 
 
 class ConnectionBundle(BaseModel):
@@ -135,7 +135,7 @@ class StreamReservation(NamedObject):
     project_allocation_id: str = Field(..., exclude=True)
     credential_rotation: bool = Field(default=False, exclude=True, description="Whether the adapter implements credential rotation for this reservation.")
 
-    state: ReservationState = Field(..., description="Lifecycle state.", example="active")
+    state: ReservationState = Field(..., description="Lifecycle state.", examples=["active"])
     created_at: StrictDateTime = Field(..., description="Start of the charged interval.")
     until: StrictDateTime = Field(..., description="Effective scheduled end.")
     ended_at: StrictDateTime | None = Field(..., description="Actual end, or null while active.")
